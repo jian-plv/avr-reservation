@@ -19,6 +19,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libicu-dev libo
 WORKDIR /var/www/html
 COPY --from=vendor --chown=www-data:www-data /app /var/www/html
 COPY --from=assets --chown=www-data:www-data /app/public/build /var/www/html/public/build
+COPY docker/php-opcache.ini /usr/local/etc/php/conf.d/zz-opcache.ini
 COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
 COPY docker/apache-mpm.conf /etc/apache2/conf-enabled/zz-mpm-tuning.conf
 COPY docker/entrypoint.sh /usr/local/bin/avr-entrypoint
