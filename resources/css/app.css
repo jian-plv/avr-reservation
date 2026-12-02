@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide Alpine-controlled elements until Alpine has initialised (prevents a flash of hidden content). */
+[x-cloak] {
+    display: none !important;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+
+/* Shared dark palette so existing page components switch together. */
+.dark body,
+.dark .min-h-screen.bg-gray-100,
+.dark .bg-gray-100 {
+    background-color: #111827 !important;
+    color: #e5e7eb !important;
+}
+
+.dark .bg-white,
+.dark .bg-gray-50 { background-color: #1f2937 !important; }
+
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-navy { color: #e5e7eb !important; }
+.dark .text-gray-500,
+.dark .text-gray-400 { color: #9ca3af !important; }
+
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300,
+.dark .divide-y > :not([hidden]) ~ :not([hidden]) { border-color: #374151 !important; }
+
+.dark input:not([type='checkbox']):not([type='radio']),
+.dark select,
+.dark textarea {
+    color: #f3f4f6 !important;
+    background-color: #111827 !important;
+    border-color: #4b5563 !important;
+}
+.dark input::placeholder,
+.dark textarea::placeholder { color: #9ca3af !important; }
+
+.dark .bg-green-50 { background-color: #052e16 !important; }
+.dark .text-green-800 { color: #bbf7d0 !important; }
+.dark .border-green-300 { border-color: #166534 !important; }
+.dark .bg-yellow-50 { background-color: #422006 !important; }
+.dark .text-yellow-900 { color: #fef3c7 !important; }
+.dark .border-yellow-300 { border-color: #854d0e !important; }
+.dark .bg-red-50 { background-color: #450a0a !important; }
+.dark .text-red-800 { color: #fecaca !important; }
+.dark .border-red-300,
+.dark .border-red-400 { border-color: #991b1b !important; }
+.dark header.bg-white { background-color: #1f2937 !important; }

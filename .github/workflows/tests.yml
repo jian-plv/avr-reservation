@@ -1,0 +1,46 @@
+name: Tests and deployment build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: avr_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d avr_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, pdo_pgsql, pdo_sqlite, sqlite3, xml, bcmath
+          coverage: none
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist
+      - name: Build frontend assets
+        run: npm ci && npm run build
+      - name: Run tests on isolated SQLite
+        run: php artisan test
+      - name: Run tests on PostgreSQL
+        run: vendor/bin/phpunit --configuration=phpunit.postgres.xml
+      - name: Build Render Docker image
+        run: docker build -t avr-reservation:ci .

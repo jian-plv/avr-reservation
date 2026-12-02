@@ -1,0 +1,1 @@
+<img src="{{ asset('images/dtech-logo.png') }}" alt="DTech logo" style="width: 40px; height: 40px; max-width: 40px; max-height: 40px; object-fit: contain; display: block; flex: none;" {{ $attributes->merge(['class' => 'h-10 w-10']) }}>
